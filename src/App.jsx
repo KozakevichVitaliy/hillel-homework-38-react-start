@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react'
-import { Button } from './components/Button';
-import { UsersList } from './components/UsersList';
-import { UserDetails } from './components/UserDetails';
+import { Button } from './components/Button/Button';
+import { UsersList } from './components/UserList/UsersList';
+import { UserDetails } from './components/UserDetails/UserDetails';
 import './css/App.css';
 
 function App() {
   const [user, setUser] = useState(null);
-  const [userId, setUserId] = useState(null);
   const [users, setUsers] = useState([]);
-  const [isUsersVisible, setUsersVisible] = useState(false);
+  const [isUsersVisible, setUsersIsVisible] = useState(false);
 
   /* Fetch users from the API when the component mounts */
   useEffect(() => {
@@ -25,28 +24,24 @@ function App() {
     fetchUsers();
   }, []);
 
-  /* Show user details when a user is selected or when the users list visibility changes */
-  useEffect(() => {
-    const showUserDetails = () => {
-      const user = users.find((user) => user.id === parseInt(userId));
-      setUser(user ?? null);
-
-      if (!isUsersVisible) {
-        setUser(null);
-        setUserId(null);
-      }
-    }
-    
-    showUserDetails()
-  }, [userId, isUsersVisible]);
+  /* Show user details when a user is selected */
+  const showUserDetails = (userId) => {
+    const user = users.find((user) => user.id === parseInt(userId));
+    setUser(user ?? null);
+  }
 
   /* Toggle the visibility of the users list */ 
-  const handleUsersShow = () => setUsersVisible(!isUsersVisible);
+  const handleUsersShow = () => setUsersIsVisible((prevState) => {
+    if (prevState) {
+      setUser(null);
+    }
+    return !prevState;
+  });
 
   return (
     <div className="users-container">
       <Button text={isUsersVisible ? "Hide Users" : "Show Users"} onClick={handleUsersShow} type="button" />
-      <UsersList users={users} setUserId={(userId) => setUserId(userId)} isUsersVisible={isUsersVisible} />
+      <UsersList users={users} showUserDetails={showUserDetails} isUsersVisible={isUsersVisible} />
         {user && <UserDetails user={user} />}
     </div>
   )

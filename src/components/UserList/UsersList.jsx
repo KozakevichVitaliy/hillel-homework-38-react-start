@@ -1,10 +1,10 @@
-import '../css/UsersList.css'
+import './UsersList.css'
 
-export const UsersList = ({ users, setUserId, isUsersVisible }) => {
+export const UsersList = ({ users, showUserDetails, isUsersVisible }) => {
   
   const handleUserClick = (event) => {
-    const userId = event.currentTarget.getAttribute('data-user-id');
-    setUserId(userId);
+    const { userId } = event.currentTarget.dataset;
+    showUserDetails(userId);
   };
 
   return (

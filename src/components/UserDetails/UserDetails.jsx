@@ -1,4 +1,4 @@
-import '../css/UserDetails.css'
+import './UserDetails.css'
 
 export const UserDetails = ({ user }) => {
   return (
