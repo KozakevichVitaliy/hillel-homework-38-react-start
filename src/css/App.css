@@ -3,10 +3,20 @@
     margin: 0;
     padding: 0;
 }
-.users-container {
-  display: flex;
-  justify-content: start;
-  align-items: start;
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+main {
   padding: 20px 20px;
-  gap: 40px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 25%;
+  min-height: 100vh;
 }
