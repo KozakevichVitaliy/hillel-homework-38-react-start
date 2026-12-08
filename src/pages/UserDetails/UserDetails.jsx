@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router';
+import { UserContext } from '../../contexts/UserContext';
+import AddressDetails from '../../components/AddressDetails/AddressDetails';
 import './UserDetails.css'
 
-
 const UserDetails = () => {
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState({ address: {} });
   const { id } = useParams();
 
   /* Fetch user details when the component mounts */
@@ -23,14 +24,16 @@ const UserDetails = () => {
     }, [id]);
 
   return (
-    <div className="page">
-      <h2>User Details</h2>
-      <div className="user-details">
-        <p><span>Name:</span> {user.name}</p>
-        <p><span>Email:</span> {user.email}</p>
-        <p><span>Phone:</span> {user.phone}</p>
+    <UserContext.Provider value={user}>
+      <div className="page user-details">
+        <h2>User Details</h2>
+        <p><strong>Name:</strong> {user.name}</p>
+        <p><strong>Email:</strong> {user.email}</p>
+        <p className="address">
+          <strong>Address:</strong> {user && <AddressDetails />}
+        </p>
       </div>
-    </div>
+    </UserContext.Provider>
   )
 }
 

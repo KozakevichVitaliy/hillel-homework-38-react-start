@@ -18,5 +18,4 @@ main {
   flex-direction: column;
   gap: 20px;
   width: 25%;
-  min-height: 100vh;
 }

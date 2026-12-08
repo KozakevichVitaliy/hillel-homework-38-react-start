@@ -10,39 +10,6 @@ import UserDetails from './pages/UserDetails/UserDetails';
 import './css/App.css';
 
 function App() {
-  // const [user, setUser] = useState(null);
-  // const [users, setUsers] = useState([]);
-  // const [isUsersVisible, setUsersIsVisible] = useState(false);
-
-  // /* Show user details when a user is selected */
-  // const showUserDetails = (userId) => {
-  //   const user = users.find((user) => user.id === parseInt(userId));
-  //   setUser(user ?? null);
-  // }
-
-  // /* Toggle the visibility of the users list */ 
-  // const handleUsersShow = () => setUsersIsVisible((prevState) => {
-  //   if (prevState) {
-  //     setUser(null);
-  //   }
-  //   return !prevState;
-  // });
-
-  // return (
-  //   <div className="users-container">
-  //     <Button 
-  //       text={isUsersVisible ? "Hide Users" : "Show Users"} 
-  //       onClick={handleUsersShow}  
-  //       type="button" 
-  //     />
-  //     <UsersList 
-  //       users={users} 
-  //       showUserDetails={showUserDetails} 
-  //       isUsersVisible={isUsersVisible} 
-  //     />
-  //       {user && <UserDetails user={user} />}
-  //   </div>
-  // )
 
   return (
     <div className="app">

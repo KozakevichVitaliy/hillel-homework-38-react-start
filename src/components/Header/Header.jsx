@@ -9,7 +9,7 @@ const Header = () => {
         <ul className="header-nav-links">
           <li><NavLink to="/">Home</NavLink></li>
           <li><NavLink to="/users">Users</NavLink></li>
-          <li><NavLink to="/users/:userId">User Details</NavLink></li>
+          {/* <li><NavLink to="/users/:userId">User Details</NavLink></li> */}
         </ul>
       </nav>
     </header>
