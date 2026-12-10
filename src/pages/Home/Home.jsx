@@ -1,7 +1,7 @@
 const Home = () => {
   return (
     <div className="page">
-      <h2>Home page</h2>
+      <h2 className="page-title">Home page</h2>
       <p>Welcome to the home page!</p>
     </div>
   )

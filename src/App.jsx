@@ -8,6 +8,7 @@ import Home from './pages/Home/Home';
 import Users from './pages/Users/Users';
 import UserDetails from './pages/UserDetails/UserDetails';
 import './css/App.css';
+import ContactUs from './pages/ContactUs/ContactUS';
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/contact-us" element={<ContactUs />} />
           <Route path="/users/:id" element={<UserDetails />} />
 
           <Route path="*" element={<Home />} />

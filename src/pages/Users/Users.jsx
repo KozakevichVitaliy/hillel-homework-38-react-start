@@ -22,8 +22,8 @@ const Users = () => {
   
   return (
     <div className="page">
-      <h2>Users List</h2>
-      <ul>
+      <h2 className="page-title">Users List</h2>
+      <ul className="users-list">
         {users.map((user) => (
           <li key={user.id} className="user-item">
             <Link to={`${user.id}`}>{user.name}</Link>

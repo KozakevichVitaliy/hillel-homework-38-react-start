@@ -1,5 +1,8 @@
 .user-details {
+    width: 25%;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
     border: 1px solid #ccc;
     border-radius: 5px;
 }
