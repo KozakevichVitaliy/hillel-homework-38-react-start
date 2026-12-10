@@ -1,17 +1,24 @@
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 import * as z from "zod"; 
 import { zodResolver } from "@hookform/resolvers/zod";
+import Input from "../../components/Input/Input";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name is required" }),
-  email: z.string().email({ message: "Invalid email address" }),
+  email: z.email({ message: "Invalid email address" }),
   message: z.string().min(5, { message: "Minimum 5 characters required" }),
 });
 
 
 const ContactUs = () => {
-  const { register, formState: { disabled }, handleSubmit } = useForm({
-    resolver: zodResolver(formSchema)
+  const { control,  formState: { disabled, errors }, handleSubmit } = useForm({
+    defaultValues: {
+      name: "Neo",
+      email: "",
+      message: ""
+    },
+    resolver: zodResolver(formSchema),
+    mode: "onBlur"
   });
 
   const onSubmitForm = (data) => {
@@ -24,13 +31,45 @@ const ContactUs = () => {
       <div className="form-wrapper">
         <form onSubmit={handleSubmit(onSubmitForm)}>
           <div className="form-group">
-            <input placeholder="Name" {...register("name")} />
+            <Controller
+              name="name"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  type="text"
+                  placeholder="Name"
+                  {...field}
+                />
+              )}
+            />
+            {/* <input placeholder="Name" {...register("name")} /> */}
           </div>
           <div className="form-group">
-            <input placeholder="Email" {...register("email")} />
+            <Controller
+              name="email"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  type="email"
+                  placeholder="Email"
+                  {...field}
+                />
+              )}
+            />
+            {errors.email && <p className="error">{errors.email.message}</p>}
           </div>
           <div className="form-group">
-            <textarea placeholder="Message" {...register("message")} />
+            <Controller
+              name="message"
+              control={control}
+              render={({ field }) => (
+                <Input
+                  type="textarea"
+                  placeholder="Message"
+                  {...field}
+                />
+              )}
+            />
           </div>
           <button type="submit" disabled={disabled}>
             Send Message
