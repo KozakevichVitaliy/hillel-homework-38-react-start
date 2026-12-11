@@ -8,7 +8,7 @@ import Home from './pages/Home/Home';
 import Users from './pages/Users/Users';
 import UserDetails from './pages/UserDetails/UserDetails';
 import './css/App.css';
-import ContactUs from './pages/ContactUs/ContactUS';
+import ContactUs from './pages/ContactUs/ContactUs';
 
 function App() {
 
